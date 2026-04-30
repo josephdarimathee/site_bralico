@@ -1,0 +1,29 @@
+/* Tiny Flickity overrides (keeps look consistent with Tailwind) */
+.flickity-page-dots .dot{width:10px;height:10px;margin:0 6px;background:#ddd}
+    .flickity-page-dots .dot.is-selected{background:#c12429}
+    .flickity-page-dots{bottom:24px;z-index:30}
+    .flickity-prev-next-button{background:rgba(0,0,0,.48);border-radius:9999px;width:40px;height:40px;z-index:30}
+    .flickity-prev-next-button:hover{background:#c12429}
+
+   /*Tiny Flickity overrides (keeps look consistent)*/
+  
+    .flickity-page-dots .dot{width:10px;height:10px;margin:0 6px;background:#ddd}
+    .flickity-page-dots .dot.is-selected{background:#c12429}
+    .flickity-prev-next-button{background:rgba(0,0,0,.48);border-radius:9999px;width:40px;height:40px}
+    .flickity-prev-next-button:hover{background:#c12429}
+ 
+
+  /* Fallback CSS: force hamburger visible on small screens and ensure mobile nav works even if main.css overrides */
+  .nav-toggle { display: inline-flex !important; z-index: 10001; }
+  @media (min-width: 768px) { .nav-toggle { display: none !important; } }
+
+  /* Hide desktop nav on small screens, show on md+ */
+  .nav { display: none !important; }
+  @media (min-width: 768px) { .nav { display: flex !important; } }
+
+  /* Ensure mobile nav container can be revealed and sits above content */
+  /* Use 110% to ensure fully off-screen even with subpixel/box-shadow issues */
+  .nav-wrap { max-width: 100vw !important; transform: translateX(110%) !important; z-index: 10000 !important; top: 0 !important; bottom: 0 !important; pointer-events: none; }
+  .nav-wrap.show { transform: translateX(0) !important; pointer-events: auto; }
+  #menu-backdrop { z-index: 9999 !important; }
+  .slider { position: relative; z-index: 10; }

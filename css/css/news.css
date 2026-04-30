@@ -1,0 +1,304 @@
+/* ── PAGE HERO ── */
+    .page-hero {
+      position: relative;
+      height: 300px;
+      overflow: hidden;
+      display: flex;
+      align-items: flex-end;
+    }
+    .page-hero img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .page-hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to right, rgba(0,0,0,0.72) 50%, rgba(0,0,0,0.3) 100%);
+    }
+    .page-hero-content {
+      position: relative;
+      z-index: 2;
+      padding: 0 60px 48px;
+      color: white;
+    }
+    .page-hero-content .slide-tag { margin-bottom: 12px; }
+    .page-hero-content h1 {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(32px, 5vw, 52px);
+      font-weight: 800;
+      line-height: 1.1;
+    }
+
+    /* ── NEWS PAGE ── */
+    .news-page {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 64px 24px;
+    }
+
+    /* ── FEATURED ARTICLE ── */
+    .featured-article {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 40px;
+      background: white;
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: 0 8px 40px rgba(0,0,0,0.08);
+      margin-bottom: 64px;
+      border: 1px solid #f0f0f0;
+    }
+    .featured-img {
+      height: 420px;
+      overflow: hidden;
+    }
+    .featured-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.4s;
+    }
+    .featured-article:hover .featured-img img { transform: scale(1.04); }
+    .featured-body {
+      padding: 48px 40px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .article-category {
+      display: inline-block;
+      background: var(--primary);
+      color: white;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 4px 12px;
+      border-radius: 4px;
+      margin-bottom: 16px;
+    }
+    .article-category.emploi { background: #1a6b3c; }
+    .article-category.produit { background: var(--primary); }
+    .article-category.evenement { background: #c27d00; }
+    .featured-body h2 {
+      font-family: 'Syne', sans-serif;
+      font-size: 28px;
+      font-weight: 800;
+      line-height: 1.2;
+      margin-bottom: 16px;
+      color: var(--dark);
+    }
+    .featured-body p {
+      font-size: 15px;
+      color: #666;
+      line-height: 1.7;
+      margin-bottom: 28px;
+    }
+    .article-meta {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      font-size: 13px;
+      color: #aaa;
+      margin-bottom: 28px;
+    }
+    .article-meta svg { width: 14px; height: 14px; fill: #aaa; vertical-align: middle; margin-right: 4px; }
+    .btn-read {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--primary);
+      color: white;
+      padding: 13px 28px;
+      border-radius: 50px;
+      font-weight: 600;
+      font-size: 14px;
+      text-decoration: none;
+      transition: all 0.2s;
+      width: fit-content;
+    }
+    .btn-read:hover { background: var(--primary-dark); transform: translateX(3px); }
+
+    /* ── NEWS FILTERS ── */
+    .news-filter-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 32px;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .news-filters { display: flex; gap: 8px; flex-wrap: wrap; }
+    .filter-btn {
+      padding: 8px 20px;
+      border-radius: 50px;
+      border: 1.5px solid #ddd;
+      background: white;
+      font-family: 'Inter', sans-serif;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s;
+      color: var(--text);
+    }
+    .filter-btn.active, .filter-btn:hover {
+      background: var(--primary);
+      color: white;
+      border-color: var(--primary);
+    }
+
+    /* ── NEWS GRID ── */
+    .news-page-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+      margin-bottom: 64px;
+    }
+    .news-page-card {
+      background: white;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+      border: 1px solid #f0f0f0;
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+    .news-page-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 16px 40px rgba(0,0,0,0.1);
+    }
+    .news-page-card .nc-img {
+      height: 200px;
+      overflow: hidden;
+      position: relative;
+    }
+    .news-page-card .nc-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.4s;
+    }
+    .news-page-card:hover .nc-img img { transform: scale(1.06); }
+    .nc-cat {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+    }
+    .news-page-card .nc-body {
+      padding: 24px;
+    }
+    .nc-date {
+      font-size: 12px;
+      color: #aaa;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .nc-date svg { width: 13px; height: 13px; fill: #ccc; }
+    .nc-body h3 {
+      font-family: 'Syne', sans-serif;
+      font-size: 17px;
+      font-weight: 700;
+      line-height: 1.3;
+      margin-bottom: 10px;
+      color: var(--dark);
+    }
+    .nc-body p {
+      font-size: 14px;
+      color: #777;
+      line-height: 1.6;
+      margin-bottom: 16px;
+    }
+    .nc-link {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--primary);
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      transition: gap 0.2s;
+    }
+    .nc-link:hover { gap: 8px; }
+
+    /* ── JOB OFFERS SECTION ── */
+    .jobs-section {
+      background: var(--gray);
+      border-radius: 24px;
+      padding: 48px;
+      margin-bottom: 64px;
+    }
+    .jobs-section h2 {
+      font-family: 'Syne', sans-serif;
+      font-size: 28px;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+    .jobs-section > p {
+      font-size: 15px;
+      color: #666;
+      margin-bottom: 32px;
+    }
+    .jobs-list { display: flex; flex-direction: column; gap: 16px; }
+    .job-item {
+      background: white;
+      border-radius: 16px;
+      padding: 24px 28px;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: center;
+      gap: 24px;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.05);
+      border: 1px solid #f0f0f0;
+      transition: box-shadow 0.2s;
+    }
+    .job-item:hover { box-shadow: 0 8px 28px rgba(0,0,0,0.1); }
+    .job-info h4 {
+      font-family: 'Syne', sans-serif;
+      font-size: 17px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    .job-tags { display: flex; gap: 8px; flex-wrap: wrap; }
+    .job-tag {
+      font-size: 12px;
+      padding: 4px 12px;
+      border-radius: 50px;
+      background: var(--gray);
+      color: #555;
+      font-weight: 500;
+    }
+    .job-tag.highlight { background: rgba(204,0,0,0.08); color: var(--primary); }
+    .job-deadline {
+      text-align: right;
+    }
+    .job-deadline .dl-label { font-size: 11px; color: #aaa; text-transform: uppercase; letter-spacing: 0.05em; }
+    .job-deadline .dl-date { font-family: 'Syne', sans-serif; font-size: 16px; font-weight: 700; color: var(--dark); }
+    .btn-apply {
+      display: inline-block;
+      margin-top: 8px;
+      padding: 9px 20px;
+      background: var(--primary);
+      color: white;
+      border-radius: 50px;
+      font-size: 13px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: background 0.2s;
+    }
+    .btn-apply:hover { background: var(--primary-dark); }
+
+    @media(max-width:768px){
+      .featured-article { grid-template-columns: 1fr; }
+      .featured-img { height: 240px; }
+      .news-page-grid { grid-template-columns: 1fr 1fr; }
+      .page-hero-content { padding: 0 24px 40px; }
+      .jobs-section { padding: 28px; }
+      .job-item { grid-template-columns: 1fr; }
+    }
+    @media(max-width:480px){
+      .news-page-grid { grid-template-columns: 1fr; }
+    }
